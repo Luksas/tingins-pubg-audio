@@ -1,0 +1,17 @@
+# tingins-pubg-audio | Medium boost + wind filter: wind filter + upward compressor, far footsteps about +25 dB
+# https://github.com/Luksas/tingins-pubg-audio
+# Equalizer APO config for PUBG. Needs ToneBoosters BusCompressor v3 (free legacy plugin) in
+# C:\Program Files\Common Files\VST2\ToneBoosters\BusTools_v3\ (see README).
+#
+# Measured on 11.7 min of real PUBG audio (783 footsteps, 353 gunshots), best of 1000 tested settings:
+#   far footsteps +24.0 dB, medium-distance footsteps +23.7 dB, close footsteps +13.0 dB, guns -1.6 dB
+#   close steps stay 17.4 dB louder than far steps (distance cue), left/right cue change <= 0.72 dB
+#   boost is back 90 ms after a full-auto burst, latency 10.7 ms, no clipping (peak -0.8 dBFS)
+#   Lower your Windows/game volume a bit after loading this: quiet sounds get louder, loud sounds stay the same.
+#
+# Wind filter: high-pass 180 Hz + low-shelf 769 Hz -12.0 dB. Cuts the low wind/ambience rumble before the compressor, so it is not boosted with the steps.
+# Upward compressor: threshold -22.2 dB, ratio 8.02:1, max boost 25.0 dB, attack 17.7 ms, release 42 ms, knee 2.3 dB
+
+Filter: ON HP Fc 180 Hz Q 0.7071
+Filter: ON LS Fc 769 Hz Gain -12.0 dB Q 0.7071
+VSTPlugin: Library "C:\Program Files\Common Files\VST2\ToneBoosters\BusTools_v3\TB_BusCompressor_v3.dll" Drywet 1 Adapt 0 AutoRel 0 Active 1 Resrvd 0 SCBass 0.5 Transnt 0 ChnLink 1 ALM 0 PanLR 0.5 MidSid 0 Noise 0.5 HQMode 1 Hystrs 0 PanMS 0.75 Pump 0 Display 0 Hold 0 Upward 1 Thrshld 0.63 Ratio 0.883176 Range 0.416667 Knee 0.0766667 Attack 0.133041 Release 0.204939 Makeup 0.5

@@ -1,0 +1,14 @@
+# PUBG footsteps v8 B (recommended): keeps step distance + gun distance/direction, guns not limited, no onset pop
+# Volume: +2.6 dB vs v6_natural_guns, -5.8 dB vs v7_B at the same Voicemeeter setting (coming from v7_B: raise Voicemeeter by ~6 dB to keep the same far-step loudness).
+# At the same far-step loudness: guns -0.6 dB(A) vs v6_natural, +3.5 dB vs v7_B.
+# Close vs far steps 8.2 dB apart (v7_B 6.2, v6_natural 10.8). Left/right change p99 0.69 dB (v7_B 0.79).
+# Gun distance: 20 dB farther -> 8.7 dB quieter, 40 dB farther -> 13.1 dB (v7_B 8.9 / 12.2). Limiter active 0.09% of time (v7_B 1.70%).
+# Shot onset pop 1.3 dB (v6_natural 3.3). Step boost back after a burst in 320 ms (v7_B 310, v6_natural 1265).
+# Upward -25.8 dB 4.96:1 range 42.9 att 24.2 ms rel 57.4 ms knee 9.2 | downward -17.1 dB 5.86:1 att 3.78 ms rel 323 ms knee 11.8 makeup 7.3 | low shelf 793 Hz -8.7 dB. Latency 22.7 ms.
+# Found by a 2x2500-setting search (round 2), verified on the full recordings
+# Chain: low-shelf -> upward -> downward (guns) -> LoudMax -1 dBFS.
+
+# Filter: ON LS Fc 793 Hz Gain -8.7 dB Q 0.7071
+VSTPlugin: Library "C:\Program Files\Common Files\VST2\ToneBoosters\BusTools_v3\TB_BusCompressor_v3.dll" Ratio 0.663571 Drywet 1 Attack 0.155686 Adapt 0 Transnt 0 AutoRel 0 Active 1 Resrvd 0 SCBass 0.5 ChnLink 1 ALM 0 PanLR 0.5 MidSid 0 Noise 0.5 HQMode 1 Hystrs 0 PanMS 0.75 Pump 0 Display 0 Hold 0 Makeup 0.5 Upward 1 Thrshld 0.570608 Range 0.714443 Knee 0.305949 Release 0.239533
+VSTPlugin: Library "C:\Program Files\Common Files\VST2\ToneBoosters\BusTools_v3\TB_BusCompressor_v3.dll" Ratio 0.735214 Drywet 1 Attack 0.0614838 Adapt 0 Transnt 0 AutoRel 0 Active 1 Resrvd 0 SCBass 0.5 ChnLink 1 ALM 0 PanLR 0.5 MidSid 0 Noise 0.5 HQMode 1 Hystrs 0 PanMS 0.75 Pump 0 Display 0 Hold 0 Makeup 0.683661 Upward 0 Thrshld 0.715073 Range 0.4 Knee 0.392594 Release 0.568145
+VSTPlugin: Library LoudMax64.dll Thresh 1 Output 0.966667 "Fader Link" 0 "ISP Detection" 1 "Large GUI" 0
