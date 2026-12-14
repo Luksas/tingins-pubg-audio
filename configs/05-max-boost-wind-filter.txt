@@ -1,20 +1,6 @@
-# tingins-pubg-audio | Max boost + wind filter: wind filter + upward compressor + clip guard, far footsteps about +40 dB
+# tingins-pubg-audio | 05 Max boost + wind filter: boosts footsteps +30 dB, cuts wind rumble
 # https://github.com/Luksas/tingins-pubg-audio
-# Equalizer APO config for PUBG. Needs ToneBoosters BusCompressor v3 (free legacy plugin) in
-# C:\Program Files\Common Files\VST2\ToneBoosters\BusTools_v3\ (see README).
-#
-# Measured on 11.7 min of real PUBG audio (783 footsteps, 353 gunshots), best of 1000 tested settings:
-#   far footsteps +40.0 dB, medium-distance footsteps +32.3 dB, close footsteps +18.7 dB, guns +1.7 dB
-#   close steps stay 7.7 dB louder than far steps (distance cue), left/right cue change <= 0.80 dB
-#   boost is back 195 ms after a full-auto burst, latency 12.0 ms, no clipping (peak -1.0 dBFS)
-#   Lower your Windows/game volume a bit after loading this: quiet sounds get louder, loud sounds stay the same.
-#
-# Wind filter: high-pass 140 Hz + low-shelf 816 Hz -12.0 dB. Cuts the low wind/ambience rumble before the compressor, so it is not boosted with the steps.
-# Upward compressor: threshold -12.0 dB, ratio 5.35:1, max boost 44.6 dB, attack 12.2 ms, release 47 ms, knee 7.0 dB
-# LoudMax limiter, -1 dBFS ceiling: clip guard only (works on 0.3 % of the audio). Without it, +40 dB clips on every gunshot.
-# Needs LoudMax64.dll (free) in C:\Program Files\EqualizerAPO\VSTPlugins\ (see README).
 
-Filter: ON HP Fc 140 Hz Q 0.7071
-Filter: ON LS Fc 816 Hz Gain -12.0 dB Q 0.7071
-VSTPlugin: Library "C:\Program Files\Common Files\VST2\ToneBoosters\BusTools_v3\TB_BusCompressor_v3.dll" Drywet 1 Adapt 0 AutoRel 0 Active 1 Resrvd 0 SCBass 0.5 Transnt 0 ChnLink 1 ALM 0 PanLR 0.5 MidSid 0 Noise 0.5 HQMode 1 Hystrs 0 PanMS 0.75 Pump 0 Display 0 Hold 0 Upward 1 Thrshld 0.8 Ratio 0.695222 Range 0.743333 Knee 0.233333 Attack 0.110454 Release 0.216795 Makeup 0.5
-VSTPlugin: Library "C:\Program Files\EqualizerAPO\VSTPlugins\LoudMax64.dll" Thresh 1 Output 0.966667 "Fader Link" 0 "ISP Detection" 1 "Large GUI" 0
+Filter: ON HP Fc 175 Hz Q 0.7071
+Filter: ON LS Fc 768 Hz Gain -12.0 dB Q 0.7071
+VSTPlugin: Library "C:\Program Files\Common Files\VST2\ToneBoosters\BusTools_v3\TB_BusCompressor_v3.dll" Drywet 1 Adapt 0 AutoRel 0 Active 1 Resrvd 0 SCBass 0.5 Transnt 0 ChnLink 1 ALM 0 PanLR 0.5 MidSid 0 Noise 0.5 HQMode 1 Hystrs 0 PanMS 0.75 Pump 0 Display 0 Hold 0 Upward 1 Thrshld 0.605 Ratio 0.92376 Range 0.526667 Knee 0.17 Attack 0.132288 Release 0.236643 Makeup 0.5

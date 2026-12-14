@@ -1,17 +1,4 @@
-# tingins-pubg-audio | Max boost: upward compressor + clip guard, far footsteps about +40 dB
+# tingins-pubg-audio | 03 Max boost: boosts footsteps +30 dB
 # https://github.com/Luksas/tingins-pubg-audio
-# Equalizer APO config for PUBG. Needs ToneBoosters BusCompressor v3 (free legacy plugin) in
-# C:\Program Files\Common Files\VST2\ToneBoosters\BusTools_v3\ (see README).
-#
-# Measured on 11.7 min of real PUBG audio (783 footsteps, 353 gunshots), best of 1000 tested settings:
-#   far footsteps +39.2 dB, medium-distance footsteps +32.2 dB, close footsteps +17.8 dB, guns +1.9 dB
-#   close steps stay 7.1 dB louder than far steps (distance cue), left/right cue change <= 0.80 dB
-#   boost is back 175 ms after a full-auto burst, latency 12.0 ms, no clipping (peak -1.0 dBFS)
-#   Lower your Windows/game volume a bit after loading this: quiet sounds get louder, loud sounds stay the same.
-#
-# Upward compressor: threshold -12.0 dB, ratio 6.92:1, max boost 42.5 dB, attack 12.0 ms, release 45 ms, knee 11.2 dB
-# LoudMax limiter, -1 dBFS ceiling: clip guard only (works on 1.2 % of the audio). Without it, +40 dB clips on every gunshot.
-# Needs LoudMax64.dll (free) in C:\Program Files\EqualizerAPO\VSTPlugins\ (see README).
 
-VSTPlugin: Library "C:\Program Files\Common Files\VST2\ToneBoosters\BusTools_v3\TB_BusCompressor_v3.dll" Drywet 1 Adapt 0 AutoRel 0 Active 1 Resrvd 0 SCBass 0.5 Transnt 0 ChnLink 1 ALM 0 PanLR 0.5 MidSid 0 Noise 0.5 HQMode 1 Hystrs 0 PanMS 0.75 Pump 0 Display 0 Hold 0 Upward 1 Thrshld 0.8 Ratio 0.811035 Range 0.708333 Knee 0.373333 Attack 0.109545 Release 0.212132 Makeup 0.5
-VSTPlugin: Library "C:\Program Files\EqualizerAPO\VSTPlugins\LoudMax64.dll" Thresh 1 Output 0.966667 "Fader Link" 0 "ISP Detection" 1 "Large GUI" 0
+VSTPlugin: Library "C:\Program Files\Common Files\VST2\ToneBoosters\BusTools_v3\TB_BusCompressor_v3.dll" Drywet 1 Adapt 0 AutoRel 0 Active 1 Resrvd 0 SCBass 0.5 Transnt 0 ChnLink 1 ALM 0 PanLR 0.5 MidSid 0 Noise 0.5 HQMode 1 Hystrs 0 PanMS 0.75 Pump 0 Display 0 Hold 0 Upward 1 Thrshld 0.546667 Ratio 0.949269 Range 0.5 Knee 0.136667 Attack 0.164317 Release 0.223607 Makeup 0.5
